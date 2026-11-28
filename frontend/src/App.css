@@ -533,79 +533,6 @@ button.logout:hover {
   overflow-wrap: anywhere;
 }
 
-/* .holdings-list {
-  overflow: hidden;
-  border: 1px solid rgba(80, 120, 160, 0.20);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.30);
-} */
-
-/* .holding-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 58px;
-  padding: 0 22px;
-  box-sizing: border-box;
-  border-bottom: 1px solid rgba(80, 120, 100, 0.16);
-  font-size: 17px;
-} */
-
-/* .holding-item:last-child {
-  border-bottom: none;
-} */
-
-/* .holding-stock-info {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.holding-stock-info strong {
-  color: #20364f;
-}
-
-.holding-stock-info span {
-  color: #34495e;
-} */
-
-/* .holding-stock-name {
-  font-weight: 700;
-  color: #1f3854;
-} */
-
-/* .holding-status {
-  color: #34495e;
-  text-align: right;
-}
-
-.holding-status.buy {
-  color: #4c9a3a;
-}
-
-.holding-status.sell {
-  color: #e53935;
-}
-
-.holding-status.hold {
-  color: #e0a500;
-}
-
-.holding-status .detail-button {
-  width: 120px;
-  min-width: 120px;
-  height: 40px;
-  padding: 0 15px;
-  white-space: nowrap;
-} */
-
-/* .transaction-memo {
-  width: 100%;
-  margin-top: 10px;
-  color: #52677e;
-  overflow-wrap: anywhere;
-} */
-
 /* 詳細画面 */
 .stock-detail-content {
   max-width: 900px;
@@ -1196,25 +1123,6 @@ button.logout:hover {
   .transaction-history-details strong {
     font-size: 13px;
   }
-
-  /* .holding-item {
-    min-height: 54px; 
-    padding: 0 15px;
-    font-size: 15px;
-  } */
-
-  /* .holding-status {
-    gap: 8px;
-    font-size: 14px;
-  }
-
-  .holding-status .detail-button {
-    width: 90px;
-    min-width: 90px;
-    height: 36px;
-    padding: 0 8px;
-    font-size: 13px;
-  } */
 
   /* 詳細画面 */
   .stock-detail-content {
