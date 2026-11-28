@@ -433,14 +433,114 @@ button.logout:hover {
   box-shadow: 0 8px 30px rgba(50, 100, 150, 0.10);
 }
 
-.holdings-list {
+.transaction-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.transaction-history-item {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 1.5fr;
+  gap: 12px 25px;
+  align-items: center;
+  width: 100%;
+  padding: 18px 22px;
+  box-sizing: border-box;
+  color: #20364f;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #c9d9e9;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(30, 70, 110, 0.08);
+}
+
+.transaction-history-info {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.transaction-history-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.transaction-history-title strong {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.transaction-type-label {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.transaction-type-label.buy {
+  color: #218044;
+  background: #e3f5e9;
+}
+
+.transaction-type-label.sell {
+  color: #d83b3b;
+  background: #fde8e8;
+}
+
+.transaction-history-date {
+  color: #657b91;
+  font-size: 13px;
+}
+
+.transaction-history-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.transaction-history-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #f1f6fc;
+  border-radius: 6px;
+}
+
+.transaction-history-details span {
+  color: #657b91;
+  font-size: 12px;
+}
+
+.transaction-history-details strong {
+  color: #20364f;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.transaction-history-memo {
+  grid-column: 1 / -1;
+  padding-top: 10px;
+  color: #526b84;
+  font-size: 13px;
+  border-top: 1px solid #dce6f0;
+  overflow-wrap: anywhere;
+}
+
+/* .holdings-list {
   overflow: hidden;
   border: 1px solid rgba(80, 120, 160, 0.20);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.30);
-}
+} */
 
-.holding-item {
+/* .holding-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -449,32 +549,32 @@ button.logout:hover {
   box-sizing: border-box;
   border-bottom: 1px solid rgba(80, 120, 100, 0.16);
   font-size: 17px;
-}
+} */
 
-.holding-item:last-child {
+/* .holding-item:last-child {
   border-bottom: none;
-}
+} */
 
-.hoiding-stock-info {
+/* .holding-stock-info {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.hoiding-stock-info strong {
+.holding-stock-info strong {
   color: #20364f;
 }
 
-.hoiding-stock-info span {
+.holding-stock-info span {
   color: #34495e;
-}
+} */
 
-.holding-stock-name {
+/* .holding-stock-name {
   font-weight: 700;
   color: #1f3854;
-}
+} */
 
-.holding-status {
+/* .holding-status {
   color: #34495e;
   text-align: right;
 }
@@ -497,14 +597,14 @@ button.logout:hover {
   height: 40px;
   padding: 0 15px;
   white-space: nowrap;
-}
+} */
 
-.transaction-memo {
+/* .transaction-memo {
   width: 100%;
   margin-top: 10px;
   color: #52677e;
   overflow-wrap: anywhere;
-}
+} */
 
 /* 詳細画面 */
 .stock-detail-content {
@@ -1078,13 +1178,32 @@ button.logout:hover {
     font-size: 19px;
   }
 
-  .holding-item {
+  .transaction-history-item {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .transaction-history-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .transaction-history-details div {
+    padding: 8px 5px;
+  }
+
+  .transaction-history-details strong {
+    font-size: 13px;
+  }
+
+  /* .holding-item {
     min-height: 54px; 
     padding: 0 15px;
     font-size: 15px;
-  }
+  } */
 
-  .holding-status {
+  /* .holding-status {
     gap: 8px;
     font-size: 14px;
   }
@@ -1095,7 +1214,7 @@ button.logout:hover {
     height: 36px;
     padding: 0 8px;
     font-size: 13px;
-  }
+  } */
 
   /* 詳細画面 */
   .stock-detail-content {
