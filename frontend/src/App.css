@@ -433,6 +433,33 @@ button.logout:hover {
   box-shadow: 0 8px 30px rgba(50, 100, 150, 0.10);
 }
 
+.portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.move-transaction-button {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  white-space: nowrap;
+  color: #fff;
+  background: #3985c8;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.move-transaction-button:hover {
+  background: #286da9;
+}
+
 .transaction-history-list {
   display: flex;
   flex-direction: column;

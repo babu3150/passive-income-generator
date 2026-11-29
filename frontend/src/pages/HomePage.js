@@ -221,6 +221,7 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
 
                     <button
                         type="button"
+                        className="move-transaction-button"
                         onClick={onMoveTransactionRegister}
                     >
                         売買を登録
