@@ -144,6 +144,19 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
         });
     };
 
+    // 売買履歴の取引金額の表示形式（手数料込み）
+    const calculateTransactionTotal = (transaction) => {
+        const amount = Number(transaction.quantity) * Number(transaction.price);
+
+        const fee = Number(transaction.fee || 0);
+
+        if (transaction.transaction_type === "BUY") {
+            return amount + fee;
+        }
+
+        return amount - fee;
+    };
+
     // 売買履歴の取引日時の表示形式
     const formatTransactionDate = (date) => {
         if (!date) return "-";
@@ -266,6 +279,13 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
                                 {/* 数量・価格・手数料 */}
                                 <div className="transaction-history-details">
                                     <div>
+                                        <span>取引日時</span>
+                                        <strong>
+                                            {formatTransactionDate(transaction.traded_at)}
+                                        </strong>
+                                    </div>
+
+                                    <div>
                                         <span>数量</span>
                                         <strong>
                                             {Number(transaction.quantity).toLocaleString("ja-JP")}株
@@ -283,6 +303,13 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
                                         <span>手数料</span>
                                         <strong>
                                             {formatTransactionPrice(transaction.fee)}円
+                                        </strong>
+                                    </div>
+
+                                    <div className="transaction-total">
+                                        <span>取引金額（手数料込み）</span>
+                                        <strong>
+                                            {formatTransactionPrice(calculateTransactionTotal(transaction))}円
                                         </strong>
                                     </div>
                                 </div>
