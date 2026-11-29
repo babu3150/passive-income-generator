@@ -520,11 +520,6 @@ button.logout:hover {
   background: #fde8e8;
 }
 
-.transaction-history-date {
-  color: #657b91;
-  font-size: 13px;
-}
-
 .transaction-history-details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

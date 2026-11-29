@@ -251,7 +251,7 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
                     <div className="transaction-history-list">
                         {transactions.map((transaction) => (
                             <div className="transaction-history-item" key={transaction.transaction_id}>
-                                {/* 銘柄名・取引区分・日時 */}
+                                {/* 銘柄名・取引区分 */}
                                 <div className="transaction-history-info">
                                     <div className="transaction-history-title">
                                         <strong>
@@ -270,13 +270,9 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
                                                 : "🔴 売却"}
                                         </span>
                                     </div>
-
-                                    <span className="transaction-history-date">
-                                        {formatTransactionDate(transaction.traded_at)}
-                                    </span>
                                 </div>
 
-                                {/* 数量・価格・手数料 */}
+                                {/* 取引日時・数量・価格・手数料 */}
                                 <div className="transaction-history-details">
                                     <div>
                                         <span>取引日時</span>
