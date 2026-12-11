@@ -259,6 +259,149 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
 
                 <div className="portfolio-header">
                     <h2 className="section-title">
+                        💼{loginUser?.username}さんの保有銘柄
+                    </h2>
+
+                    <button
+                        type="button"
+                        className="move-transaction-button"
+                        onClick={onMoveTransactionRegister}
+                    >
+                        売買を登録
+                    </button>
+                </div>
+
+                {holdingsLoading ? (
+                    <p>保有銘柄を読み込み中...</p>
+                ) : holdingsError ? (
+                    <p className="error-message">{holdingsError}</p>
+                ) : holdings.length === 0 ? (
+                    <p>現在、保有している銘柄はありません</p>
+                ) : (
+                    <div className="portfolio-list">
+                        {holdings.map((stock) => {
+                            const profit = stock.unrealized_profit == null
+                                ? null
+                                : Number(stock.unrealized_profit);
+
+                            const profitPercent = stock.profit_percent == null
+                                ? null
+                                : Number(stock.profit_percent);
+
+                            const recommendationLabels = {
+                                BUY: "買い候補",
+                                SELL: "売却検討",
+                                HOLD: "保有継続",
+                            };
+
+                            return (
+                                <div className="portfolio-item" key={stock.stock_id}>
+                                    <div className="portfolio-item-header">
+                                        <h3>
+                                            {stock.name} ({stock.code})
+                                        </h3>
+
+                                        <span
+                                            className={`portfolio-recommendation ${
+                                                stock.recommendation || "none"
+                                            }`}
+                                        >
+                                            {recommendationLabels[stock.recommendation]
+                                                || "推奨情報なし"}
+                                        </span>
+                                    </div>
+
+                                    <div className="portfolio-item-details">
+                                        <div>
+                                            <span>保有数量</span>
+                                            <strong>
+                                                {Number(stock.quantity).toLocaleString("ja-JP")}株    
+                                            </strong>
+                                        </div>
+
+                                        <div>
+                                            <span>平均取得価格</span>
+                                            <strong>
+                                                {formatPrice(stock.average_price)}円
+                                            </strong>
+                                        </div>
+
+                                        <div>
+                                            <span>現在株価</span>
+                                            <strong>
+                                                {formatPrice(stock.current_price)}円
+                                            </strong>
+                                        </div>
+
+                                        <div>
+                                            <span>現在評価額</span>
+                                            <strong>
+                                                {stock.current_price == null
+                                                    ? "-"
+                                                    : `${formatPrice(
+                                                        Number(stock.current_price)
+                                                        * Number(stock.quantity)
+                                                    )}円`}
+                                            </strong>
+                                        </div>
+
+                                        <div>
+                                            <span>推奨スコア</span>
+                                            <strong>
+                                                {stock.score == null
+                                                    ? "-"
+                                                    : `${Number(stock.score).toFixed(0)}点`}
+                                            </strong>
+                                        </div>
+
+                                        <div>
+                                            <span>目標価格</span>
+                                            <strong>
+                                                {formatPrice(stock.target_price)}円
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <div className="portfolio-profit">
+                                        <span>今売却した場合の予想損益</span>
+
+                                        {profit == null ? (
+                                            <strong></strong>
+                                        ) : (
+                                            <strong className={
+                                                profit > 0
+                                                    ? "profit-positive"
+                                                    : profit < 0
+                                                        ? "profit-negative"
+                                                        : ""
+                                            }>
+                                                {profit > 0 ? "+" : ""}
+                                                {formatPrice(profit)}円
+                                                {profitPercent != null && (
+                                                    `(${profitPercent > 0 ? "+" : ""}${profitPercent.toFixed(2)}%)`
+                                                )}
+                                            </strong>
+                                        )}
+                                    </div>
+
+                                    {stock.reason && (
+                                        <p className="portfolio-reason">
+                                            推奨理由：{stock.reason}
+                                        </p>
+                                    )}
+                                </div>
+                            );
+                        } )}
+                    </div>
+                ) }
+            </section>
+
+            <hr className="section-divider" />
+
+            <section className="holdings-section">
+
+                <div className="portfolio-header">
+                    <h2 className="section-title">
                         💰{loginUser?.username}さんの売買履歴
                     </h2>
 
