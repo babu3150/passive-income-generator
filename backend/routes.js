@@ -1,6 +1,7 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
 const pool = require("./db");
+const e = require("express");
 
 const router = express.Router();
 
@@ -72,6 +73,54 @@ router.post("/logout",  (req, res) => {
             message: "ログアウトしました",
         });
     });
+});
+
+// 新規ユーザー登録
+router.post("/signup", async (req, res) => {
+    const { username, password } = req.body;
+
+    // 入力チェック
+    if (!username || !password) {
+        return res.status(400).json({
+            message: "名前とパスワードを入力してください",
+        });
+    }
+
+    // ユーザー名は50文字以内
+    if (username.length > 50) {
+        return res.status(400).json({
+            message: "名前は50文字以内で入力してください",
+        });
+    }
+
+    try {
+        // パスワードをハッシュ化
+        const passwordHash = await bcrypt.hash(password, 10);
+
+        // ユーザー登録
+        await pool.query(
+            `INSERT INTO users (username, password_hash)
+            VALUES ($1, $2)`,
+            [username, passwordHash]
+        );
+
+        return res.status(201).json({
+            message: "ユーザー登録が完了しました",
+        });
+    } catch (error) {
+        console.error("新規登録エラー：", error);
+
+        // ユーザー名の重複
+        if (error.code === "23505") {
+            return res.status(409).json({
+                message: "入力された名前を登録できませんので、異なる名前を登録してください",
+            });
+        }
+
+        return res.status(500).json({
+            message: "ユーザー登録に失敗しました",
+        });
+    }
 });
 
 // 銘柄の推奨情報を取得
