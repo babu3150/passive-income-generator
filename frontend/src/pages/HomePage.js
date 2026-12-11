@@ -7,6 +7,10 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const [holdings, setHoldings] = useState([]);
+    const [holdingsLoading, setHoldingsLoading] = useState(true);
+    const [holdingsError, setHoldingsError] = useState("");
+
     const [transactions, setTransactions] = useState([]);
     const [transactionsLoading, setTransactionsLoading] = useState(true);
     const [transactionsError, setTransactionsError] = useState("");
@@ -35,6 +39,32 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
         };
 
         fetchRecommendations();
+    }, []);
+
+    // 保有銘柄をAPIから取得
+    useEffect(() => {
+        const fetchHoldings = async () => {
+            try {
+                const response = await fetch("/api/portfolio");
+
+                if (!response.ok) {
+                    throw new Error("保有銘柄の取得に失敗しました");
+                }
+
+                const data = await response.json();
+
+                setHoldings(data.holdings || []);
+
+            } catch (error) {
+                console.error("保有銘柄取得エラー：", error);
+                setHoldingsError(error.message);
+
+            } finally {
+                setHoldingsLoading(false);
+            }
+        };
+
+        fetchHoldings();
     }, []);
 
     // 売買履歴をAPIから取得
