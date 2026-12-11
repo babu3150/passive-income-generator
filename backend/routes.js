@@ -301,6 +301,88 @@ router.get("/stocks/search", async (req, res) => {
     }
 });
 
+// 保有銘柄の取得
+router.get("/portfolio", async (req, res) => {
+    // ログインユーザーを取得
+    const userId = req.session?.userId;
+
+    if (!userId) {
+        return res.status(401).json({
+            message: "ログインしてください",
+        });
+    }
+
+    try {
+        const result = await pool.query(
+            `SELECT
+                p.stock_id,
+                s.code,
+                s.name,
+                p.quantity,
+                p.average_price,
+                
+                sp.close_price AS current_price,
+                
+                r.recommendation,
+                r.score,
+                r.target_price,
+                r.reason,
+                
+                CASE
+                    WHEN sp.close_price IS NOT NULL
+                    AND p.average_price IS NOT NULL
+                    THEN (sp.close_price - p.average_price) * p.quantity
+                    ELSE NULL
+                END AS unrealized_profit,
+                
+                CASE
+                    WHEN p.average_price > 0
+                    AND sp.close_price IS NOT NULL
+                    THEN
+                        ((sp.close_price - p.average_price)
+                        / p.average_price) * 100
+                    ELSE NULL
+                END AS profit_percent
+                
+            FROM portfolios p
+            JOIN stocks s
+                ON p.stock_id = s.id
+                
+            LEFT JOIN LATERAL (
+                SELECT close_price
+                FROM stock_prices
+                WHERE stock_id = p.stock_id
+                ORDER BY price_date DESC
+                LIMIT 1
+            ) sp ON TRUE
+             
+            LEFT JOIN LATERAL (
+                SELECT recommendation, score, target_price, reason
+                FROM recommendations
+                WHERE stock_id = p.stock_id
+                ORDER BY recommendation_date DESC
+                LIMIT 1
+            ) r ON TRUE
+             
+            WHERE p.user_id = $1
+                AND p.quantity > 0
+                
+            ORDER BY s.code`,
+            [userId]
+        );
+
+        res.json({
+            holdings: result.rows,
+        });
+    } catch (error) {
+        console.error("保有銘柄取得エラー：", error);
+
+        res.status(500).json({
+            message: "保有銘柄の取得に失敗しました",
+        });
+    }
+});
+
 // 売買履歴の取得
 router.get("/transactions", async (req, res) => {
     // ログインユーザーを取得
