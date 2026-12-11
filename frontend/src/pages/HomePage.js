@@ -319,7 +319,7 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
                                         </div>
 
                                         <div>
-                                            <span>現在株価</span>
+                                            <span>最新取得株価</span>
                                             <strong>
                                                 {formatPrice(stock.current_price)}円
                                             </strong>
