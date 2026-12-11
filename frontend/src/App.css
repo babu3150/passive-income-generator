@@ -442,6 +442,124 @@ button.logout:hover {
   margin-bottom: 15px;
 }
 
+.portfolio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.portfolio-item {
+  padding: 20px;
+  color: #20364f;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #c9d9e9;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(30, 70, 110, 0.08);
+}
+
+.portfolio-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.portfolio-item-header h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.portfolio-recommendation {
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.portfolio-recommendation.BUY {
+  color: #218044;
+  background: #e3f5e9
+}
+
+.portfolio-recommendation.SELL {
+  color: #d83b3b;
+  background: #fde8e8;
+}
+
+.portfolio-recommendation.HOLD {
+  color: #946c16;
+  background: #fff3d5;
+}
+
+.portfolio-recommendation.none {
+  color: #657b91;
+  background: #edf1f5;
+}
+
+.portfolio-item-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.portfolio-item-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  background: #f1f6fc;
+  border-radius: 6px;
+}
+
+.portfolio-item-details span {
+  color: #657b91;
+  font-size: 13px;
+}
+
+.portfolio-item-details strong {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-profit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 14px;
+  background: #e5f1ff;
+  border-radius: 6px;
+}
+
+.portfolio-profit span {
+  font-weight: bold;
+}
+
+.portfolio-profit strong {
+  font-size: 20px;
+}
+
+.profit-positive {
+  color: #218044;
+}
+
+.profit-negative {
+  color: #d83b3b;
+}
+
+.portfolio-reason {
+  margin: 12px 0 0 ;
+  padding-top: 10px;
+  color: #526b84;
+  font-size: 13px;
+  border-top: 1px solid #dce6f0;
+  overflow-wrap: anywhere;
+}
+
 .move-transaction-button {
   width: auto;
   height: auto;
@@ -1136,6 +1254,26 @@ button.logout:hover {
 
   .stock-prediction {
     font-size: 19px;
+  }
+
+  .portfolio-item-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-item {
+    padding: 15px;
+  }
+
+  .portfolio-item-header h3 {
+    font-size: 16px;
+  }
+
+  .portfolio-item-details strong {
+    font-size: 14px;
+  }
+
+  .portfolio-profit strong {
+    font-size: 17px;
   }
 
   .transaction-history-item {
