@@ -261,14 +261,6 @@ function HomePage({ onLogout, onMoveStockSearch, onSelectStock, onMoveTransactio
                     <h2 className="section-title">
                         💼{loginUser?.username}さんの保有銘柄
                     </h2>
-
-                    <button
-                        type="button"
-                        className="move-transaction-button"
-                        onClick={onMoveTransactionRegister}
-                    >
-                        売買を登録
-                    </button>
                 </div>
 
                 {holdingsLoading ? (
