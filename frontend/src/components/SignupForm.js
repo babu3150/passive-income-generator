@@ -5,23 +5,44 @@ function SignupForm({ onSignup }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
     // フォーム送信時に実行
     const handleSubmit = async (e) => {
         // デフォルトのフォーム送信をキャンセル
         e.preventDefault();
-        const response = await fetch("/api/signup", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ username, password }),
-        });
 
-        if (response.ok) {
+        setError("");
+        setLoading(true);
+
+        try {
+            const response = await fetch("/api/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    username,
+                    password,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                throw new Error(
+                    data.message || "新規登録に失敗しました"
+                );
+            }
+
             onSignup();
-        } else {
-            setError("入力されたお名前を登録できませんので、異なるお名前を登録してください");
+
+        } catch (error) {
+            console.error("新規登録エラー：", error);
+            setError(error.message || "サーバーとの通信に失敗しました");
+
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -33,12 +54,6 @@ function SignupForm({ onSignup }) {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    onInvalid={(e) => {
-                        e.target.setCustomValidity("あなたのお名前を入力してください");
-                    }}
-                    onInput={(e) => {
-                        e.target.setCustomValidity("");
-                    }}
                     placeholder="お名前"
                     required
                 />
@@ -50,20 +65,15 @@ function SignupForm({ onSignup }) {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    onInvalid={(e) => {
-                        e.target.setCustomValidity("あなたのパスワードを入力してください");
-                    }}
-                    onInput={(e) => {
-                        e.target.setCustomValidity("");
-                    }}
                     placeholder="パスワード"
                     required
                 />
             </div>
 
-            <button type="submit" className="signup">
-                新規登録
+            <button type="submit" className="signup" disabled={loading}>
+                {loading ? "登録中..." : "新規登録"}
             </button>
+            
             {error && <p>{error}</p>}
         </form>
     );
