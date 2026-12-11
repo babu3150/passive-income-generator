@@ -29,12 +29,14 @@ function SignupForm({ onSignup }) {
 
             const data = await response.json();
 
-            if (response.ok) {
+            // 登録に失敗した場合
+            if (!response.ok) {
                 throw new Error(
-                    data.message || "新規登録に失敗しました"
+                    data.message || "ユーザー登録に失敗しました"
                 );
             }
 
+            // 登録成功
             onSignup();
 
         } catch (error) {
@@ -73,7 +75,7 @@ function SignupForm({ onSignup }) {
             <button type="submit" className="signup" disabled={loading}>
                 {loading ? "登録中..." : "新規登録"}
             </button>
-            
+
             {error && <p>{error}</p>}
         </form>
     );
